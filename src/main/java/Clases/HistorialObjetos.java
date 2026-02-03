@@ -4,6 +4,10 @@
  */
 package Clases;
 
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Athenea
@@ -12,11 +16,68 @@ public class HistorialObjetos extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HistorialObjetos.class.getName());
 
-    /**
-     * Creates new form HistorialObjetos
-     */
     public HistorialObjetos() {
         initComponents();
+        actualizarTabla();
+        configurarEventos();
+    }
+
+    public void actualizarTabla() {
+        mostrarResultadosEnTabla(Inventario.instancia.getMochila());
+    }
+    
+    private void mostrarResultadosEnTabla(List<Objeto> lista) {
+        String[] columnas = {"Nombre", "ID", "Tipo", "Rareza", "Descripción"};
+        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+
+        for (Objeto obj : lista) {
+            Object[] fila = {
+                obj.getNombre(),
+                obj.getId(),
+                obj.getTipo(),
+                interpretarPrioridad(obj.getPrioridad()),
+                obj.getDescripcion()
+            };
+            modelo.addRow(fila);
+        }
+        jTable1.setModel(modelo);
+    }
+
+    private String interpretarPrioridad(int p) {
+        switch (p) {
+            case 1: return "Legendario";
+            case 2: return "Épico";
+            case 3: return "Raro";
+            default: return "Común";
+        }
+    }
+
+    private void configurarEventos() {
+        jComboBox1.addActionListener(e -> {
+            int criterio = jComboBox1.getSelectedIndex();
+            if (criterio > 0) {
+                buscarObjetos(criterio);
+            }
+        });
+        
+        jComboBox3.addActionListener(e -> {
+            if (jComboBox3.getSelectedIndex() > 0) {
+                eliminarObjeto();
+            }
+        });
+    }
+    
+    private void buscarObjetos(int criterio) {
+        String busqueda = JOptionPane.showInputDialog(this, "Introduce el término de búsqueda:");
+        // Implementar búsqueda similar a HistorialPersonaje
+    }
+    
+    private void eliminarObjeto() {
+        int fila = jTable1.getSelectedRow();
+        if (fila != -1) {
+            Inventario.instancia.eliminarObjeto(fila);
+            actualizarTabla();
+        }
     }
 
     /**

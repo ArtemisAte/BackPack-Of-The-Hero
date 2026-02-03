@@ -4,6 +4,8 @@
  */
 package Clases;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Athenea
@@ -12,11 +14,48 @@ public class CrearPersonaje extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CrearPersonaje.class.getName());
 
-    /**
-     * Creates new form CrearPersonaje
-     */
-    public CrearPersonaje() {
+public CrearPersonaje() {
         initComponents();
+        // Conectamos el botón CREAR manualmente
+        jBCrear.addActionListener(this::jBCrearActionPerformed);
+    }
+
+    // --- LÓGICA DE BOTONES ---
+
+    private void jBCrearActionPerformed(java.awt.event.ActionEvent evt) {
+        try {
+            // 1. Capturar datos
+            String nombre = jTNombrePer.getText().trim();
+            String id = jTID.getText().trim();
+            int fuerza = jSlider1.getValue(); // Valor del slider (0-100)
+            String poder = jTPoder.getText().trim();
+            int nivel = Integer.parseInt(jTNivel.getText().trim());
+
+            // 2. Validación
+            if (nombre.isEmpty() || id.isEmpty() || poder.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos.");
+                return;
+            }
+
+            // 3. Crear y Guardar en la lista de personajes
+            Personaje nuevo = new Personaje(nombre, id, fuerza, poder, nivel);
+            ListaPersonajes.agregar(nuevo);
+
+            JOptionPane.showMessageDialog(this, "¡Personaje " + nombre + " creado con éxito!");
+            limpiarCampos();
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "El nivel debe ser un número válido.");
+        }
+    }
+
+
+    private void limpiarCampos() {
+        jTNombrePer.setText("");
+        jTID.setText("");
+        jTPoder.setText("");
+        jTNivel.setText("0");
+        jSlider1.setValue(50);
     }
 
     /**
@@ -183,11 +222,13 @@ public class CrearPersonaje extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jBLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBLimpiarActionPerformed
-        // TODO add your handling code here:
+        limpiarCampos();
     }//GEN-LAST:event_jBLimpiarActionPerformed
 
     private void jToggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton1ActionPerformed
-        // TODO add your handling code here:
+        // Esto abre el Historial (donde ahora deberás decidir si mostrar personajes u objetos)
+        HistorialPersonaje hp = new HistorialPersonaje();
+        hp.setVisible(true);
     }//GEN-LAST:event_jToggleButton1ActionPerformed
 
     /**

@@ -48,17 +48,20 @@ public class Usuarios {
     }
     
    
-    public static void crearUsuario(String name, String password){
-        Usuarios nuevo = new Usuarios(name, password);
-       	try(BufferedWriter br = new BufferedWriter(new FileWriter(new File("Recursos/registroUsuario.txt"), true))){
-			//guardar usuario y contrasena
-			br.append(nuevo.getName()+";"+nuevo.getPassword());
-                        br.newLine();
-    	} catch (IOException e) {
-    		System.out.println("No se pudo crear el usuario");
-			e.printStackTrace();
-		}
-}
+    public static void crearUsuario(String name, String password) {
+        File directorio = new File("Recursos");
+        if (!directorio.exists()) {
+            directorio.mkdir(); // Crea la carpeta si no existe
+        }
+
+        try (BufferedWriter br = new BufferedWriter(new FileWriter(new File(directorio, "registroUsuario.txt"), true))) {
+            br.write(name + ";" + password);
+            br.newLine();
+        } catch (IOException e) {
+            System.out.println("No se pudo crear el usuario");
+            e.printStackTrace();
+        }
+    }
     public static boolean buscarUsuario(String name, String password) {
         try(BufferedReader br = new BufferedReader(new FileReader("Recursos/registroUsuario.txt"))){
             String linea;

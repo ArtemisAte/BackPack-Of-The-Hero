@@ -21,6 +21,13 @@ public class Menu extends javax.swing.JFrame {
      */
     public Menu() {
         initComponents();
+            // Conectar el menú "Crear Personaje"
+        jMenu3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                CrearPersonaje cp = new CrearPersonaje();
+                cp.setVisible(true);
+            }
+        });
     }
 
     /**

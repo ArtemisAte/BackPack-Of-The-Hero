@@ -19,6 +19,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
      */
     public PantallaPrincipal() {
         initComponents();
+        java.io.File directorio = new java.io.File("Recursos");
+    if (!directorio.exists()) {
+        directorio.mkdir();
+    }
     }
 
     /**

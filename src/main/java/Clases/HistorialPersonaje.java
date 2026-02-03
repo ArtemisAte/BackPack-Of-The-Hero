@@ -4,21 +4,141 @@
  */
 package Clases;
 
+import java.util.ArrayList; // Importación necesaria para la búsqueda
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Athenea
  */
 public class HistorialPersonaje extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HistorialPersonaje.class.getName());
+   private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HistorialPersonaje.class.getName());
 
-    /**
-     * Creates new form HistorialPersonaje
-     */
     public HistorialPersonaje() {
         initComponents();
+        actualizarTabla();
+        configurarEventos();
     }
 
+    /**
+     * Refresca la JTable con los datos actuales de la lista de personajes
+     */
+    public void actualizarTabla() {
+        mostrarResultadosEnTabla(ListaPersonajes.personajes);
+    }
+    
+    /**
+     * Método versátil para mostrar cualquier lista de personajes
+     */
+    private void mostrarResultadosEnTabla(List<Personaje> lista) {
+        String[] columnas = {"Nombre", "ID", "Nivel", "Fuerza", "Poder"};
+        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+
+        for (Personaje p : lista) {
+            Object[] fila = {
+                p.getNombre(),
+                p.getId(),
+                p.getNivel(),
+                p.getFuerza(),
+                p.getPoder()
+            };
+            modelo.addRow(fila);
+        }
+        jTable1.setModel(modelo);
+    }
+
+    /**
+     * Configura los ActionListeners
+     */
+    private void configurarEventos() {
+        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        
+        jComboBox3.addActionListener(e -> {
+            if (jComboBox3.getSelectedIndex() > 0) {
+                ejecutarAccionEliminar();
+            }
+        });
+        
+        jComboBox2.addActionListener(e -> {
+            actualizarTabla();
+        });
+    }
+
+    /**
+     * Eliminar personaje seleccionado
+     */
+    private void ejecutarAccionEliminar() {
+        int fila = jTable1.getSelectedRow();
+        if (fila != -1 && fila < ListaPersonajes.personajes.size()) {
+            ListaPersonajes.personajes.remove(fila);
+            actualizarTabla();
+            JOptionPane.showMessageDialog(this, "Personaje eliminado.");
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecciona un personaje primero.");
+        }
+        jComboBox3.setSelectedIndex(0);
+    }
+
+    /**
+     * LÓGICA DE BÚSQUEDA
+     */
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {
+        int criterio = jComboBox1.getSelectedIndex();
+        if (criterio == 0) {
+            actualizarTabla();
+            return;
+        }
+
+        String busqueda = JOptionPane.showInputDialog(this, "Introduce el término de búsqueda:");
+        
+        if (busqueda != null && !busqueda.isEmpty()) {
+            List<Personaje> filtrados = new ArrayList<>();
+            
+            for (Personaje p : ListaPersonajes.personajes) {
+                boolean coincide = false;
+                
+                switch(criterio) {
+                    case 1: // Nombre
+                        coincide = p.getNombre().toLowerCase().contains(busqueda.toLowerCase());
+                        break;
+                    case 2: // ID
+                        coincide = p.getId().equalsIgnoreCase(busqueda);
+                        break;
+                    case 3: // Nivel
+                        try {
+                            int nivelBuscado = Integer.parseInt(busqueda);
+                            coincide = p.getNivel() == nivelBuscado;
+                        } catch (NumberFormatException e) {
+                            JOptionPane.showMessageDialog(this, "El nivel debe ser un número.");
+                        }
+                        break;
+                    case 4: // Fuerza
+                        try {
+                            int fuerzaBuscada = Integer.parseInt(busqueda);
+                            coincide = p.getFuerza() == fuerzaBuscada;
+                        } catch (NumberFormatException e) {
+                            JOptionPane.showMessageDialog(this, "La fuerza debe ser un número.");
+                        }
+                        break;
+                }
+                
+                if (coincide) {
+                    filtrados.add(p);
+                }
+            }
+            
+            if (filtrados.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "No se encontraron personajes con ese criterio.");
+                actualizarTabla();
+            } else {
+                mostrarResultadosEnTabla(filtrados);
+            }
+        }
+        jComboBox1.setSelectedIndex(0);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

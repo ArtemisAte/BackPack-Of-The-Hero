@@ -107,11 +107,22 @@ public class CrearUsuario extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jBCrearUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCrearUserActionPerformed
-       String usuario = jTUser.getText();
-       String password = new String(jPassword.getPassword());
+    String usuario = jTUser.getText().trim();
+    String password = new String(jPassword.getPassword()).trim();
 
-        Usuarios.crearUsuario(usuario, password);
-        JOptionPane.showMessageDialog(null, "Usuario creado correctamente");
+    // Validación de campos vacíos
+    if (usuario.isEmpty() || password.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Debe completar todos los campos", "Advertencia", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    // Lógica de creación
+    Usuarios.crearUsuario(usuario, password);
+    JOptionPane.showMessageDialog(this, "Usuario creado correctamente");
+    
+    // Limpiar campos después de crear
+    jTUser.setText("");
+    jPassword.setText("");
     }//GEN-LAST:event_jBCrearUserActionPerformed
 
     /**

@@ -4,6 +4,8 @@
  */
 package Clases;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Athenea
@@ -12,13 +14,69 @@ public class CrearObjetos extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CrearObjetos.class.getName());
 
-    /**
-     * Creates new form menuVideojuego
+/**
+     * Creates new form CrearObjetos
      */
     public CrearObjetos() {
         initComponents();
+        // Asignación manual de eventos para asegurar el funcionamiento de los botones
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        jButton8.addActionListener(this::jButton8ActionPerformed);
     }
 
+    /**
+     * Método para el botón CREAR (jButton3)
+     * Implementa la lógica de captura de datos y validación de capacidad del inventario.
+     */
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {
+        // 1. Capturar datos de la interfaz
+        String nombre = jTNombre.getText().trim();
+        String id = jTID.getText().trim();
+        String tipo = jCBType.getSelectedItem().toString();
+        String descripcion = jTDescripcion.getText().trim();
+        
+        // 2. Obtener la rareza seleccionada desde el ButtonGroup
+        String rareza = "";
+        if (jRComun.isSelected()) rareza = "Comun";
+        else if (jRRaro.isSelected()) rareza = "Raro";
+        else if (jREpico.isSelected()) rareza = "Epico";
+        else if (jRLegendario.isSelected()) rareza = "Legendario";
+
+        // 3. Validación de campos vacíos
+        if (nombre.isEmpty() || id.isEmpty() || rareza.isEmpty() || jCBType.getSelectedIndex() == 0) {
+            JOptionPane.showMessageDialog(this, "Debe completar todos los campos y seleccionar la rareza.", "Advertencia", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // 4. Crear el objeto e intentar agregarlo al Inventario (Regla de Capacidad Limitada)
+        Objeto nuevoObj = new Objeto(id, nombre, tipo, descripcion, rareza);
+        
+        if (Inventario.instancia.agregarObjeto(nuevoObj)) {
+            JOptionPane.showMessageDialog(this, "Objeto '" + nombre + "' añadido a la mochila.");
+            limpiarCampos();
+        } else {
+            // Mensaje estratégico si la mochila está llena (Requisito de Supervivencia)
+            JOptionPane.showMessageDialog(this, "¡ERROR: Capacidad máxima alcanzada! No hay espacio en la mochila.", "Límite de Supervivencia", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    /**
+     * Método para el botón LIMPIAR (jButton8)
+     */
+    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {
+        limpiarCampos();
+    }
+
+    /**
+     * Restablece todos los campos de la interfaz a su estado inicial
+     */
+    private void limpiarCampos() {
+        jTNombre.setText("");
+        jTID.setText("");
+        jTDescripcion.setText("");
+        jCBType.setSelectedIndex(0);
+        buttonGroup1.clearSelection(); // Limpia los RadioButtons para una nueva entrada
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
