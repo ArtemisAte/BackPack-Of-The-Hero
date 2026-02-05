@@ -28,6 +28,85 @@ public class Menu extends javax.swing.JFrame {
                 cp.setVisible(true);
             }
         });
+    
+        
+    String p1 = "Recursos/Personaje1.png";
+    String p2 = "Recursos/personaje2.png";
+    String p3 = "Recursos/personaje3.png";
+    String p4 = "Recursos/personaje4.png";
+    String p5 = "Recursos/personaje5.png";
+    String p6 = "Recursos/personaje6.png";
+    String p7 = "Recursos/personaje7.png";
+    String p8 = "Recursos/personaje8.png";
+    String p9 = "Recursos/personaje9.png";
+
+    // Crear ImageIcon
+    ImageIcon icono1 = new ImageIcon(p1);
+    ImageIcon icono2 = new ImageIcon(p2);
+    ImageIcon icono3 = new ImageIcon(p3);
+    ImageIcon icono4 = new ImageIcon(p4);
+    ImageIcon icono5 = new ImageIcon(p5);
+    ImageIcon icono6 = new ImageIcon(p6);
+    ImageIcon icono7 = new ImageIcon(p7);
+    ImageIcon icono8 = new ImageIcon(p8);
+    ImageIcon icono9 = new ImageIcon(p9);
+
+    // Ajustar la imagen al tamaño del JLabel
+    Image imagen1 = icono1.getImage().getScaledInstance(
+           jBPersonaje1.getWidth(),
+            jBPersonaje1.getHeight(),
+            Image.SCALE_SMOOTH
+    );
+     Image imagen2 = icono2.getImage().getScaledInstance(
+           jBPersonaje2.getWidth(),
+            jBPersonaje2.getHeight(),
+            Image.SCALE_SMOOTH
+    );
+      Image imagen3 = icono3.getImage().getScaledInstance(
+           jBPersonaje3.getWidth(),
+            jBPersonaje3.getHeight(),
+            Image.SCALE_SMOOTH
+    );
+       Image imagen4 = icono4.getImage().getScaledInstance(
+           jBPersonaje4.getWidth(),
+            jBPersonaje4.getHeight(),
+            Image.SCALE_SMOOTH
+    );
+        Image imagen5 = icono5.getImage().getScaledInstance(
+           jBPersonaje5.getWidth(),
+            jBPersonaje5.getHeight(),
+            Image.SCALE_SMOOTH
+    );
+         Image imagen6 = icono6.getImage().getScaledInstance(
+           jBPersonaje6.getWidth(),
+            jBPersonaje6.getHeight(),
+            Image.SCALE_SMOOTH
+    );
+          Image imagen7 = icono7.getImage().getScaledInstance(
+           jBPersonaje7.getWidth(),
+            jBPersonaje7.getHeight(),
+            Image.SCALE_SMOOTH
+    );
+           Image imagen8 = icono8.getImage().getScaledInstance(
+           jBPersonaje8.getWidth(),
+            jBPersonaje8.getHeight(),
+            Image.SCALE_SMOOTH
+    );
+            Image imagen9 = icono9.getImage().getScaledInstance(
+           jBPersonaje9.getWidth(),
+            jBPersonaje9.getHeight(),
+            Image.SCALE_SMOOTH
+    );
+
+    jBPersonaje1.setIcon(new ImageIcon(imagen1));
+    jBPersonaje2.setIcon(new ImageIcon(imagen2));
+    jBPersonaje3.setIcon(new ImageIcon(imagen3));
+    jBPersonaje4.setIcon(new ImageIcon(imagen4));
+    jBPersonaje5.setIcon(new ImageIcon(imagen5));
+    jBPersonaje6.setIcon(new ImageIcon(imagen6));
+    jBPersonaje7.setIcon(new ImageIcon(imagen7));
+    jBPersonaje8.setIcon(new ImageIcon(imagen8));
+    jBPersonaje9.setIcon(new ImageIcon(imagen9));
     }
 
     /**
@@ -53,15 +132,15 @@ public class Menu extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jFrame1 = new javax.swing.JFrame();
         jPanel3 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        jBPersonaje5 = new javax.swing.JButton();
+        jBPersonaje1 = new javax.swing.JButton();
         jBPersonaje3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        jButton7 = new javax.swing.JButton();
+        jBPersonaje4 = new javax.swing.JButton();
+        jBPersonaje6 = new javax.swing.JButton();
+        jBPersonaje9 = new javax.swing.JButton();
+        jBPersonaje8 = new javax.swing.JButton();
         jBPersonaje2 = new javax.swing.JButton();
-        jButton9 = new javax.swing.JButton();
+        jBPersonaje7 = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu3 = new javax.swing.JMenu();
@@ -113,36 +192,31 @@ public class Menu extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jPanel3.setBackground(new java.awt.Color(70, 166, 84));
+        jPanel3.setBackground(new java.awt.Color(11, 60, 73));
         jPanel3.setBorder(javax.swing.BorderFactory.createMatteBorder(3, 3, 3, 3, new java.awt.Color(102, 51, 0)));
 
-        jButton1.setText("Personaje 5");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jBPersonaje5.addActionListener(this::jBPersonaje5ActionPerformed);
 
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        jBPersonaje1.addActionListener(this::jBPersonaje1ActionPerformed);
 
-        jBPersonaje3.setText("Personaje 3");
         jBPersonaje3.addActionListener(this::jBPersonaje3ActionPerformed);
 
-        jButton4.setText("Personaje 4");
-        jButton4.addActionListener(this::jButton4ActionPerformed);
+        jBPersonaje4.addActionListener(this::jBPersonaje4ActionPerformed);
 
-        jButton5.setText("Persoanje 6");
-        jButton5.addActionListener(this::jButton5ActionPerformed);
+        jBPersonaje6.addActionListener(this::jBPersonaje6ActionPerformed);
 
-        jButton6.setText("Personaje 9");
-        jButton6.addActionListener(this::jButton6ActionPerformed);
+        jBPersonaje9.setText("Personaje 9");
+        jBPersonaje9.addActionListener(this::jBPersonaje9ActionPerformed);
 
-        jButton7.setText("Personaje 8");
-        jButton7.addActionListener(this::jButton7ActionPerformed);
+        jBPersonaje8.addActionListener(this::jBPersonaje8ActionPerformed);
 
-        jBPersonaje2.setText("Personaje 2");
         jBPersonaje2.addActionListener(this::jBPersonaje2ActionPerformed);
 
-        jButton9.setText("Personaje 7");
-        jButton9.addActionListener(this::jButton9ActionPerformed);
+        jBPersonaje7.addActionListener(this::jBPersonaje7ActionPerformed);
 
-        jLabel5.setFont(new java.awt.Font("SimSun-ExtG", 0, 24)); // NOI18N
+        jLabel5.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel5.setFont(new java.awt.Font("SimSun-ExtG", 1, 36)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Escoge un personaje");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -150,53 +224,55 @@ public class Menu extends javax.swing.JFrame {
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGap(68, 68, 68)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(18, 18, 18)
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jBPersonaje2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jBPersonaje3, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGap(127, 127, 127)
-                        .addComponent(jLabel5)))
-                .addContainerGap(104, Short.MAX_VALUE))
+                .addGap(57, 57, 57)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(jPanel3Layout.createSequentialGroup()
+                            .addComponent(jBPersonaje7, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(18, 18, 18)
+                            .addComponent(jBPersonaje8, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(18, 18, 18)
+                            .addComponent(jBPersonaje9, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel3Layout.createSequentialGroup()
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jBPersonaje1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jBPersonaje4, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGap(18, 18, 18)
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jBPersonaje5, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jBPersonaje2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(jPanel3Layout.createSequentialGroup()
+                                    .addGap(32, 32, 32)
+                                    .addComponent(jBPersonaje3, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(jPanel3Layout.createSequentialGroup()
+                                    .addGap(18, 18, 18)
+                                    .addComponent(jBPersonaje6, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                    .addComponent(jLabel5))
+                .addGap(0, 47, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(29, 29, 29)
+                .addGap(16, 16, 16)
                 .addComponent(jLabel5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 41, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jBPersonaje3, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jBPersonaje2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(32, 32, 32)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jBPersonaje2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jBPersonaje3, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jBPersonaje1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jBPersonaje4, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBPersonaje5, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBPersonaje6, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(41, 41, 41))
+                    .addComponent(jBPersonaje7, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBPersonaje8, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBPersonaje9, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(83, Short.MAX_VALUE))
         );
 
         jMenu3.setBackground(new java.awt.Color(0, 153, 51));
@@ -243,8 +319,7 @@ public class Menu extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -255,55 +330,64 @@ public class Menu extends javax.swing.JFrame {
        obj.setVisible(true);
     }//GEN-LAST:event_jMenuItem5ActionPerformed
 
-    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+    private void jBPersonaje7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBPersonaje7ActionPerformed
         newPer.setVisible(true);
-    }//GEN-LAST:event_jButton9ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jBPersonaje7ActionPerformed
 
     private void jBPersonaje2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBPersonaje2ActionPerformed
         newPer.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jBPersonaje2ActionPerformed
 
-    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+    private void jBPersonaje8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBPersonaje8ActionPerformed
         newPer.setVisible(true);
-    }//GEN-LAST:event_jButton7ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jBPersonaje8ActionPerformed
 
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+    private void jBPersonaje9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBPersonaje9ActionPerformed
         newPer.setVisible(true);
-    }//GEN-LAST:event_jButton6ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jBPersonaje9ActionPerformed
 
-    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+    private void jBPersonaje6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBPersonaje6ActionPerformed
         newPer.setVisible(true);
-    }//GEN-LAST:event_jButton5ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jBPersonaje6ActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void jBPersonaje4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBPersonaje4ActionPerformed
         newPer.setVisible(true);
-    }//GEN-LAST:event_jButton4ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jBPersonaje4ActionPerformed
 
     private void jBPersonaje3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBPersonaje3ActionPerformed
         newPer.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jBPersonaje3ActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void jBPersonaje1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBPersonaje1ActionPerformed
 
-        icono = new ImageIcon(getClass().getResource("Personajes/Personaje 2.png"));
-        jButton2.setIcon(icono);
         newPer.setVisible(true);
-    }//GEN-LAST:event_jButton2ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jBPersonaje1ActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void jBPersonaje5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBPersonaje5ActionPerformed
         newPer.setVisible(true);
-    }//GEN-LAST:event_jButton1ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_jBPersonaje5ActionPerformed
 
     private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
         // TODO add your handling code here:
         
         CrearObjetos newObj = new CrearObjetos();
         newObj.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jMenuItem6ActionPerformed
 
     private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
         HistorialPersonaje per = new HistorialPersonaje();
         per.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jMenuItem4ActionPerformed
 
     /**
@@ -336,15 +420,15 @@ CrearPersonaje newPer = new CrearPersonaje();
         
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JButton jBPersonaje1;
     private javax.swing.JButton jBPersonaje2;
     private javax.swing.JButton jBPersonaje3;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton9;
+    private javax.swing.JButton jBPersonaje4;
+    private javax.swing.JButton jBPersonaje5;
+    private javax.swing.JButton jBPersonaje6;
+    private javax.swing.JButton jBPersonaje7;
+    private javax.swing.JButton jBPersonaje8;
+    private javax.swing.JButton jBPersonaje9;
     private javax.swing.JFrame jFrame1;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JMenu jMenu1;
