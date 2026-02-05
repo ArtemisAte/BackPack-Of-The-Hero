@@ -4,8 +4,6 @@
  */
 package Clases;
 
-import java.util.ArrayList; // Importación necesaria para la búsqueda
-import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -27,27 +25,32 @@ public class HistorialPersonaje extends javax.swing.JFrame {
      * Refresca la JTable con los datos actuales de la lista de personajes
      */
     public void actualizarTabla() {
-        mostrarResultadosEnTabla(ListaPersonajes.personajes);
+        mostrarResultadosEnTabla();
     }
     
     /**
      * Método versátil para mostrar cualquier lista de personajes
      */
-    private void mostrarResultadosEnTabla(List<Personaje> lista) {
-        String[] columnas = {"Nombre", "ID", "Nivel", "Fuerza", "Poder"};
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+    private void mostrarResultadosEnTabla() {
+    String[] columnas = {"Nombre", "ID", "Nivel", "Fuerza", "Poder"};
+    DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
 
-        for (Personaje p : lista) {
-            Object[] fila = {
-                p.getNombre(),
-                p.getId(),
-                p.getNivel(),
-                p.getFuerza(),
-                p.getPoder()
-            };
-            modelo.addRow(fila);
-        }
-        jTable1.setModel(modelo);
+    // RECORRIDO MANUAL DE NODOS
+    NodoPersonaje actual = ListaPersonajes.cabeza;
+    
+    while (actual != null) {
+        Personaje p = actual.personaje;
+        Object[] fila = {
+            p.getNombre(),
+            p.getId(),
+            p.getNivel(),
+            p.getFuerza(),
+            p.getPoder()
+        };
+        modelo.addRow(fila);
+        actual = actual.siguiente; // Avanzamos al siguiente nodo
+    }
+    jTable1.setModel(modelo);
     }
 
     /**
@@ -62,31 +65,34 @@ public class HistorialPersonaje extends javax.swing.JFrame {
             }
         });
         
-        jComboBox2.addActionListener(e -> {
-            actualizarTabla();
-        });
+        // AHORA (Pon esto):
+    jComboBox2.addActionListener(e -> {
+        int criterio = jComboBox2.getSelectedIndex();
+        if (criterio > 0) { // 0 es "Ordenar por:", 1 en adelante son los criterios
+            ListaPersonajes.ordenar(criterio); // <--- ESTO ES LO QUE FALTABA
+            actualizarTabla(); // Ahora sí muestra la lista ordenada
+        }
+    });
     }
 
     /**
      * Eliminar personaje seleccionado
      */
     private void ejecutarAccionEliminar() {
-        int fila = jTable1.getSelectedRow();
-        if (fila != -1 && fila < ListaPersonajes.personajes.size()) {
-            ListaPersonajes.personajes.remove(fila);
-            actualizarTabla();
-            JOptionPane.showMessageDialog(this, "Personaje eliminado.");
-        } else {
-            JOptionPane.showMessageDialog(this, "Selecciona un personaje primero.");
-        }
-        jComboBox3.setSelectedIndex(0);
+    int fila = jTable1.getSelectedRow();
+    if (fila != -1) {
+        ListaPersonajes.eliminar(fila); // Usamos el método propio
+        actualizarTabla();
+        JOptionPane.showMessageDialog(this, "Personaje eliminado.");
+    }
     }
 
     /**
      * LÓGICA DE BÚSQUEDA
      */
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {
+private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {
         int criterio = jComboBox1.getSelectedIndex();
+        // Si selecciona "Buscar por:" (índice 0), reseteamos la tabla
         if (criterio == 0) {
             actualizarTabla();
             return;
@@ -95,11 +101,20 @@ public class HistorialPersonaje extends javax.swing.JFrame {
         String busqueda = JOptionPane.showInputDialog(this, "Introduce el término de búsqueda:");
         
         if (busqueda != null && !busqueda.isEmpty()) {
-            List<Personaje> filtrados = new ArrayList<>();
             
-            for (Personaje p : ListaPersonajes.personajes) {
+            // Preparamos un nuevo modelo para mostrar SOLO los resultados encontrados
+            String[] columnas = {"Nombre", "ID", "Nivel", "Fuerza", "Poder"};
+            DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+            boolean encontradoAlgunaCoincidencia = false;
+            
+            // --- INICIO RECORRIDO MANUAL (Sin for-each) ---
+            NodoPersonaje actual = ListaPersonajes.cabeza; // Empezamos desde la cabeza
+            
+            while (actual != null) {
+                Personaje p = actual.personaje;
                 boolean coincide = false;
                 
+                // Lógica de comparación
                 switch(criterio) {
                     case 1: // Nombre
                         coincide = p.getNombre().toLowerCase().contains(busqueda.toLowerCase());
@@ -112,7 +127,7 @@ public class HistorialPersonaje extends javax.swing.JFrame {
                             int nivelBuscado = Integer.parseInt(busqueda);
                             coincide = p.getNivel() == nivelBuscado;
                         } catch (NumberFormatException e) {
-                            JOptionPane.showMessageDialog(this, "El nivel debe ser un número.");
+                            // Ignoramos error aquí para no interrumpir el bucle
                         }
                         break;
                     case 4: // Fuerza
@@ -120,21 +135,33 @@ public class HistorialPersonaje extends javax.swing.JFrame {
                             int fuerzaBuscada = Integer.parseInt(busqueda);
                             coincide = p.getFuerza() == fuerzaBuscada;
                         } catch (NumberFormatException e) {
-                            JOptionPane.showMessageDialog(this, "La fuerza debe ser un número.");
+                            // Ignoramos error
                         }
                         break;
                 }
                 
+                // Si coincide, lo agregamos directamente a la tabla visual
                 if (coincide) {
-                    filtrados.add(p);
+                    Object[] fila = {
+                        p.getNombre(),
+                        p.getId(),
+                        p.getNivel(),
+                        p.getFuerza(),
+                        p.getPoder()
+                    };
+                    modelo.addRow(fila);
+                    encontradoAlgunaCoincidencia = true;
                 }
+                
+                actual = actual.siguiente; // ¡Importante! Avanzar al siguiente nodo
             }
+            // --- FIN RECORRIDO MANUAL ---
             
-            if (filtrados.isEmpty()) {
+            if (!encontradoAlgunaCoincidencia) {
                 JOptionPane.showMessageDialog(this, "No se encontraron personajes con ese criterio.");
-                actualizarTabla();
+                actualizarTabla(); // Restauramos la tabla completa
             } else {
-                mostrarResultadosEnTabla(filtrados);
+                jTable1.setModel(modelo); // Mostramos solo los filtrados
             }
         }
         jComboBox1.setSelectedIndex(0);
@@ -207,6 +234,7 @@ public class HistorialPersonaje extends javax.swing.JFrame {
         jComboBox3.setFont(new java.awt.Font("SimSun-ExtG", 0, 14)); // NOI18N
         jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Eliminar por:", "Nombre", "ID", "Nivel", "Fuerza" }));
         jComboBox3.setBorder(javax.swing.BorderFactory.createMatteBorder(3, 3, 3, 3, new java.awt.Color(102, 51, 0)));
+        jComboBox3.addActionListener(this::jComboBox3ActionPerformed);
 
         jButton1.setFont(new java.awt.Font("SimSun-ExtG", 0, 12)); // NOI18N
         jButton1.setText("Volver Menu");
@@ -277,6 +305,10 @@ public class HistorialPersonaje extends javax.swing.JFrame {
         pantPrint.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jComboBox3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox3ActionPerformed
 
     /**
      * @param args the command line arguments

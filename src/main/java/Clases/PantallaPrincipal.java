@@ -34,6 +34,15 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     );
 
     jLogin.setIcon(new ImageIcon(imagen));
+    
+    // Crear carpeta Recursos si no existe
+        java.io.File directorio = new java.io.File("Recursos");
+        if (!directorio.exists()) {
+            directorio.mkdir();
+        }
+        
+        // AGREGA ESTA LÍNEA AQUÍ:
+        ListaPersonajes.cargarDesdeArchivo();
     }
 
     /**

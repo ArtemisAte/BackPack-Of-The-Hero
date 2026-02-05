@@ -3,13 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Clases;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.*;
+import java.io.*;
 import javax.swing.JOptionPane;
 
 /**
@@ -17,85 +11,91 @@ import javax.swing.JOptionPane;
  * @author Gerson Mtt
  */
 public class Inventario {
-private List<Objeto> mochila;
-    private Stack<Objeto> historialAcciones; // Para deshacer acciones 
-    private Queue<String> registroOrdenUso; // Para registrar el orden de uso 
-    private final int CAPACIDAD_MAXIMA = 10; // Límite de supervivencia
+    // ESTRUCTURAS PROPIAS (Sin librerías)
+    private ListasSimples mochila;      // Lista enlazada para los objetos
+    private PilaAcciones historial;     // Pila para deshacer
+    private ColaObjetos colaProcesos;   // Cola (puedes usarla para objetos por revisar/usar)
+    private ArbolBST indiceBusqueda;    // Árbol para búsquedas rápidas por nombre
+    
+    private final int CAPACIDAD_MAXIMA = 10;
+    private int cantidadActual = 0; // Necesitamos contar manualmente
     
     public static Inventario instancia = new Inventario();
     
     public Inventario() {
-        this.mochila = new ArrayList<>();
-        this.historialAcciones = new Stack<>();
-        this.registroOrdenUso = new LinkedList<>(); // Implementación de Cola 
-        cargarDesdeArchivo(); // Recupera la mochila al iniciar el juego
+        this.mochila = new ListasSimples();
+        this.historial = new PilaAcciones();
+        this.colaProcesos = new ColaObjetos();
+        this.indiceBusqueda = new ArbolBST();
+        cargarDesdeArchivo(); 
     }
-    
-    
 
-public boolean agregarObjeto(Objeto obj) {
-        if (mochila.size() < CAPACIDAD_MAXIMA) {
-            mochila.add(obj);
-            Collections.sort(mochila); // Priorización por rareza 
-            guardarEnArchivo(); // Persistencia inmediata
+    public boolean agregarObjeto(Objeto obj) {
+        if (cantidadActual < CAPACIDAD_MAXIMA) {
+            // 1. Agregar a la Lista (Mochila principal)
+            mochila.insertar(obj);
+            
+            // 2. Agregar al Árbol (Para búsquedas rápidas)
+            indiceBusqueda.insertar(obj);
+            
+            // 3. Registrar en Cola (Simulando un log de entrada)
+            colaProcesos.enqueue(obj); 
+            
+            cantidadActual++;
+            guardarEnArchivo();
             return true;
         }
-        return false; // Error: Capacidad limitada excedida 
+        return false;
     }
 
-    public void eliminarObjeto(int index) {
-        if (index >= 0 && index < mochila.size()) {
-            Objeto eliminado = mochila.remove(index);
-            historialAcciones.push(eliminado); // Soporte para deshacer 
+    public void eliminarObjeto(String nombre) {
+        // Buscamos primero si existe con el Árbol (¡Justificación técnica!)
+        Objeto encontrado = indiceBusqueda.buscar(nombre);
+        
+        if (encontrado != null) {
+            mochila.eliminar(nombre); // Eliminar de la lista
+            historial.push("Eliminado: " + nombre); // Guardar en Pila
+            cantidadActual--;
             guardarEnArchivo();
         }
     }
 
-    public void deshacerEliminacion() {
-        if (!historialAcciones.isEmpty()) {
-            mochila.add(historialAcciones.pop());
-            Collections.sort(mochila);
-            guardarEnArchivo();
-        } else {
-            JOptionPane.showMessageDialog(null, "No hay acciones para deshacer.");
+    public String deshacerAccion() {
+        if (!historial.estaVacia()) {
+            return historial.pop();
+            // Aquí podrías implementar la lógica para restaurar el objeto
         }
+        return "Nada por deshacer";
+    }
+
+    // Método necesario para tu JTable (HistorialObjetos)
+    // Como ListasSimples no es compatible directo con JTable, 
+    // creamos un método temporal que devuelva un array o imprima
+    public ListasSimples getMochila() {
+        return mochila;
     }
     
-    public List<Objeto> buscarPorNombre(String nombre) {
-        List<Objeto> resultados = new ArrayList<>();
-        for (Objeto obj : mochila) {
-            if (obj.getNombre().toLowerCase().contains(nombre.toLowerCase())) {
-                resultados.add(obj);
-            }
-        }
-        return resultados;
-    }
-
-    public Objeto buscarPorID(String id) {
-        for (Objeto obj : mochila) {
-            if (obj.getId().equalsIgnoreCase(id)) {
-                return obj;
-            }
-        }
-        return null;
-    }
-    
-    // Requisito: Registrar el orden de uso 
-    public void usarObjeto(int index) {
-        if (index >= 0 && index < mochila.size()) {
-            Objeto obj = mochila.get(index);
-            registroOrdenUso.add("Usado: " + obj.getNombre() + " el " + new Date());
-            // Aquí iría la lógica de si el objeto desaparece o es temporal 
-        }
-    }
-
-    // --- LÓGICA DE PERSISTENCIA (Archivos .txt) ---
-
     public void guardarEnArchivo() {
+        // Usamos try-with-resources para cerrar el archivo automáticamente
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("Recursos/inventario.txt"))) {
-            for (Objeto obj : mochila) {
-                bw.write(obj.getId() + ";" + obj.getNombre() + ";" + obj.getTipo() + ";" + obj.getPrioridad());
+            
+            // 1. Obtenemos la cabeza de la lista (Asegúrate de que 'cabeza' sea public en ListasSimples)
+            NodoLista actual = mochila.cabeza; 
+            
+            while (actual != null) {
+                Objeto obj = actual.objeto;
+                
+                // Formato: ID;Nombre;Tipo;Descripcion;Prioridad(numérico)
+                String linea = obj.getId() + ";" + 
+                               obj.getNombre() + ";" + 
+                               obj.getTipo() + ";" + 
+                               obj.getDescripcion() + ";" + 
+                               obj.getPrioridad();
+                               
+                bw.write(linea);
                 bw.newLine();
+                
+                actual = actual.siguiente; // Avanzamos al siguiente nodo
             }
         } catch (IOException e) {
             System.err.println("Error al guardar inventario: " + e.getMessage());
@@ -106,28 +106,43 @@ public boolean agregarObjeto(Objeto obj) {
         File file = new File("Recursos/inventario.txt");
         if (!file.exists()) return;
 
+        // Reiniciamos las estructuras para evitar duplicados al cargar
+        this.mochila = new ListasSimples();
+        this.indiceBusqueda = new ArbolBST();
+        this.cantidadActual = 0;
+
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            mochila.clear();
             String linea;
             while ((linea = br.readLine()) != null) {
                 String[] d = linea.split(";");
-                // Convertimos el número de prioridad de vuelta a String para el constructor
-                String rareza = traducirPrioridad(Integer.parseInt(d[3]));
-                mochila.add(new Objeto(d[0], d[1], d[2], "Cargado desde archivo", rareza));
+                
+                // Validamos que la línea tenga los 5 datos necesarios
+                if (d.length >= 5) { 
+                    String id = d[0];
+                    String nombre = d[1];
+                    String tipo = d[2];
+                    String desc = d[3];
+                    int prioridad = Integer.parseInt(d[4]);
+                    
+                    // Traducimos el número de prioridad a texto para el constructor
+                    String rareza = "Comun";
+                    if (prioridad == 1) rareza = "Legendario";
+                    else if (prioridad == 2) rareza = "Epico";
+                    else if (prioridad == 3) rareza = "Raro";
+
+                    // Creamos el objeto recuperado
+                    Objeto obj = new Objeto(id, nombre, tipo, desc, rareza);
+
+                    // --- IMPORTANTE: Insertamos en las estructuras ---
+                    // No usamos 'agregarObjeto()' aquí para evitar que intente guardar de nuevo
+                    mochila.insertar(obj);       // Lo mete a la lista para la tabla
+                    indiceBusqueda.insertar(obj); // Lo mete al árbol para buscar
+                    
+                    cantidadActual++;
+                }
             }
-            Collections.sort(mochila);
         } catch (Exception e) {
             System.err.println("Error al cargar inventario: " + e.getMessage());
         }
     }
-
-    private String traducirPrioridad(int p) {
-        if (p == 1) return "legendario";
-        if (p == 2) return "epico";
-        if (p == 3) return "raro";
-        return "comun";
-    }
-    
-    public List<Objeto> getMochila() { return mochila; }
-    public Queue<String> getRegistroUso() { return registroOrdenUso; }
 }

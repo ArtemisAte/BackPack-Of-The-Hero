@@ -4,7 +4,6 @@
  */
 package Clases;
 
-import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -23,24 +22,36 @@ public class HistorialObjetos extends javax.swing.JFrame {
     }
 
     public void actualizarTabla() {
-        mostrarResultadosEnTabla(Inventario.instancia.getMochila());
+        mostrarResultadosEnTabla();
     }
     
-    private void mostrarResultadosEnTabla(List<Objeto> lista) {
-        String[] columnas = {"Nombre", "ID", "Tipo", "Rareza", "Descripción"};
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+// Asegúrate de que en ListasSimples.java la variable 'cabeza' sea pública: public NodoLista cabeza;
 
-        for (Objeto obj : lista) {
-            Object[] fila = {
-                obj.getNombre(),
-                obj.getId(),
-                obj.getTipo(),
-                interpretarPrioridad(obj.getPrioridad()),
-                obj.getDescripcion()
-            };
-            modelo.addRow(fila);
-        }
-        jTable1.setModel(modelo);
+    private void mostrarResultadosEnTabla() {
+    String[] columnas = {"Nombre", "ID", "Tipo", "Rareza", "Descripción"};
+    DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+
+    // Obtenemos la lista desde el inventario
+    ListasSimples lista = Inventario.instancia.getMochila();
+    
+    // RECORRIDO MANUAL (Sin for-each)
+    // Asumiendo que hiciste 'public NodoLista cabeza' en ListasSimples.java
+    NodoLista actual = lista.cabeza; 
+    
+    while (actual != null) {
+        Objeto obj = actual.objeto; // Accedemos al objeto del nodo
+        Object[] fila = {
+            obj.getNombre(),
+            obj.getId(),
+            obj.getTipo(),
+            // obj.getPrioridad() // Nota: Asegúrate de tener lógica para traducir prioridad si la quitaste
+            "Rareza " + obj.getPrioridad(), 
+            obj.getDescripcion()
+        };
+        modelo.addRow(fila);
+        actual = actual.siguiente;
+    }
+    jTable1.setModel(modelo);
     }
 
     private String interpretarPrioridad(int p) {
@@ -60,9 +71,17 @@ public class HistorialObjetos extends javax.swing.JFrame {
             }
         });
         
-        jComboBox3.addActionListener(e -> {
-            if (jComboBox3.getSelectedIndex() > 0) {
-                eliminarObjeto();
+        // Busca esta parte en configurarEventos() y reemplázala:
+        jComboBox2.addActionListener(e -> {
+            int criterio = jComboBox2.getSelectedIndex();
+            // 0="Ordenar por", 1=Nombre, 2=ID, 3=Tipo, 4=Rareza
+            if (criterio > 0) {
+                // 1. Accedemos a la mochila (que es una ListasSimples)
+                // 2. Ejecutamos el método ordenar que acabamos de crear
+                Inventario.instancia.getMochila().ordenar(criterio);
+                
+                // 3. Refrescamos la tabla para ver los cambios
+                actualizarTabla();
             }
         });
     }
@@ -72,11 +91,21 @@ public class HistorialObjetos extends javax.swing.JFrame {
         // Implementar búsqueda similar a HistorialPersonaje
     }
     
-    private void eliminarObjeto() {
+private void eliminarObjeto() {
         int fila = jTable1.getSelectedRow();
+        
         if (fila != -1) {
-            Inventario.instancia.eliminarObjeto(fila);
+            // 1. Obtenemos el nombre que está en la columna 0 de la fila seleccionada
+            String nombre = jTable1.getValueAt(fila, 0).toString();
+            
+            // 2. Le pasamos ese NOMBRE al inventario (ahora sí es un String)
+            Inventario.instancia.eliminarObjeto(nombre);
+            
+            // 3. Actualizamos la tabla
             actualizarTabla();
+            JOptionPane.showMessageDialog(this, "Objeto eliminado correctamente.");
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecciona un objeto de la tabla primero.");
         }
     }
 

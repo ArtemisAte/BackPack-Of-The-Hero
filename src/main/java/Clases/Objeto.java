@@ -13,7 +13,7 @@ import java.util.List;
  */
 public class Objeto implements Comparable<Objeto>{
     private String id;
-    private String nombre;
+    String nombre;
     private String tipo;
     private String descripcion;
     private int prioridad; // 1: Legendario, 2: Épico, 3: Raro, 4: Común
